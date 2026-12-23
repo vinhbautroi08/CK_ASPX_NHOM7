@@ -74,6 +74,7 @@
     <Content Include="Admin\Users.aspx" />
     <Content Include="Content\css\auth.css" />
     <Content Include="Content\css\site.css" />
+    <Content Include="Content\css\student.css" />
     <Content Include="Content\js\dashboard.js" />
     <Content Include="Content\js\learning.js" />
     <Content Include="Controls\CourseGrid.ascx" />
