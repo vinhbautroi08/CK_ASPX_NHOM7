@@ -1,0 +1,282 @@
+/* ==========================================================================
+   EduOnline — Student Area Styles (aligned with codelab.anhdev99.com aesthetic)
+   Clean minimal surfaces, Night Aurora compact headers, generous whitespace
+   ========================================================================== */
+
+/* ---------- Compact Student Page Header ---------- */
+.stu-head {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  padding: 32px 0 26px;
+}
+
+.stu-head-dark {
+  background: var(--night);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--night-line);
+  padding: 20px 0;
+}
+
+.stu-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin: 0 0 6px;
+}
+
+.stu-title {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* ---------- KPI Stat Cards ---------- */
+.stu-kpi {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stu-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stu-kpi-label {
+  font-size: 0.84rem;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.stu-kpi-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.stu-kpi-ico.is-mint { background: #ECFDF5; color: #059669; }
+.stu-kpi-ico.is-amber { background: #FFFBEB; color: #D97706; }
+.stu-kpi-ico.is-violet { background: #F5F3FF; color: #7C3AED; }
+
+.stu-kpi-val {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Minimal Progress Bar ---------- */
+.stu-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.stu-progress .progress-bar {
+  background: linear-gradient(90deg, var(--brand), #16A34A);
+  border-radius: 999px;
+}
+
+/* ---------- Soft List Rows ---------- */
+.stu-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+.stu-list-row:first-child { padding-top: 0; }
+.stu-list-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* ---------- Classroom (Learning.aspx) ---------- */
+.stu-learn-shell {
+  background: var(--bg-soft);
+  min-height: calc(100vh - 140px);
+}
+
+.stu-learn-back {
+  color: var(--night-mute);
+  text-decoration: none;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.stu-learn-back:hover { color: #FFFFFF; }
+
+.stu-player-wrap {
+  background: #000000;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.stu-syllabus {
+  position: sticky;
+  top: 86px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+.stu-syllabus .accordion-item {
+  border: 1px solid var(--line);
+  border-radius: 12px !important;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.stu-syllabus .accordion-button {
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 11px 14px;
+  box-shadow: none;
+}
+
+.stu-syllabus .accordion-button:not(.collapsed) {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  box-shadow: none;
+}
+
+.stu-lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-top: 1px solid #F1F5F9;
+  transition: background 0.15s, color 0.15s;
+}
+.stu-lesson-item:first-child { border-top: 0; }
+.stu-lesson-item:hover { background: var(--bg-soft); color: var(--ink); }
+.stu-lesson-item.active {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+
+.stu-lesson-check {
+  width: 20px;
+  text-align: center;
+  font-weight: 700;
+  color: #16A34A;
+  flex-shrink: 0;
+}
+
+/* ---------- Soft Status Pills ---------- */
+.stu-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.stu-badge-done    { background: #ECFDF5; color: #059669; }
+.stu-badge-submit  { background: #EFF6FF; color: #2563EB; }
+.stu-badge-overdue { background: #FEF2F2; color: #DC2626; }
+.stu-badge-pending { background: #F1F5F9; color: #475569; }
+
+/* ---------- File Dropzone (AssignmentSubmit.aspx) ---------- */
+.stu-upload-box {
+  border: 1.5px dashed var(--line-2);
+  border-radius: 14px;
+  background: var(--bg-soft);
+  padding: 18px;
+  transition: border-color 0.18s, background 0.18s;
+}
+.stu-upload-box:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+/* ---------- Quiz Timer & Cards ---------- */
+.stu-timer-bar {
+  background: var(--night);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--night-line);
+  padding: 12px 0;
+  position: sticky;
+  top: 70px;
+  z-index: 900;
+}
+
+.stu-answer-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  margin-bottom: 8px;
+  background: #FFFFFF;
+  transition: border-color 0.15s, background 0.15s;
+}
+.stu-answer-row:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.stu-answer-row .form-check-input {
+  margin-top: 0.25rem;
+  float: none;
+  margin-left: 0;
+  flex-shrink: 0;
+}
+.stu-answer-row .form-check-label {
+  flex: 1;
+  cursor: pointer;
+}
+
+/* ---------- Clean Table ---------- */
+.stu-table thead th {
+  background: var(--bg-soft);
+  color: var(--mute);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+.stu-table tbody td {
+  padding: 14px 16px;
+  border-color: #F1F5F9;
+  vertical-align: middle;
+}
+
+@media (max-width: 991px) {
+  .stu-syllabus {
+    position: static;
+    max-height: none;
+  }
+}
