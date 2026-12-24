@@ -283,6 +283,22 @@ namespace EduOnline.DAL
             }
         }
 
+        public int UpdateThumbnail(int courseId, int instructorId, string thumbnail)
+        {
+            const string sql = "UPDATE Courses SET Thumbnail = @Thumb, UpdatedAt = SYSUTCDATETIME() " +
+                               "WHERE CourseID = @Id AND InstructorID = @InstructorId";
+            using (SqlConnection conn = DBConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.Add("@Thumb", SqlDbType.NVarChar, 500).Value =
+                    string.IsNullOrEmpty(thumbnail) ? (object)DBNull.Value : thumbnail;
+                cmd.Parameters.Add("@Id", SqlDbType.Int).Value = courseId;
+                cmd.Parameters.Add("@InstructorId", SqlDbType.Int).Value = instructorId;
+                conn.Open();
+                return cmd.ExecuteNonQuery();
+            }
+        }
+
         private static void AppendStatusIn(StringBuilder sb, SqlCommand cmd, string[] statuses)
         {
             if (statuses == null || statuses.Length == 0) return;

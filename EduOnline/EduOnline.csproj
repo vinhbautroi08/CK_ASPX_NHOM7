@@ -1,4 +1,5 @@
 ﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" />
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -43,7 +44,15 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -78,6 +87,16 @@
     <Content Include="Content\js\dashboard.js" />
     <Content Include="Content\js\learning.js" />
     <Content Include="Controls\CourseGrid.ascx" />
+    <Content Include="EduOnlineDB.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>EduOnlineDB.edmx</DependentUpon>
+      <LastGenOutput>EduOnlineDB.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="EduOnlineDB.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>EduOnlineDB.edmx</DependentUpon>
+      <LastGenOutput>EduOnlineDB.cs</LastGenOutput>
+    </Content>
     <Content Include="Global.asax" />
     <Content Include="Instructor\CourseCreate.aspx" />
     <Content Include="Instructor\Dashboard.aspx" />
@@ -152,6 +171,15 @@
     <Compile Include="Admin\Users.aspx.designer.cs">
       <DependentUpon>Users.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Answers.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Assignments.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AttemptDetails.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
     <Compile Include="BLL\AssignmentBLL.cs" />
     <Compile Include="BLL\CategoryBLL.cs" />
     <Compile Include="BLL\CourseBLL.cs" />
@@ -162,12 +190,18 @@
     <Compile Include="BLL\ReviewBLL.cs" />
     <Compile Include="BLL\UserAdminBLL.cs" />
     <Compile Include="BLL\UserBLL.cs" />
+    <Compile Include="Categories.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
     <Compile Include="Controls\CourseGrid.ascx.cs">
       <DependentUpon>CourseGrid.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controls\CourseGrid.ascx.designer.cs">
       <DependentUpon>CourseGrid.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Courses.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
     </Compile>
     <Compile Include="DAL\AssignmentDAL.cs" />
     <Compile Include="DAL\CategoryDAL.cs" />
@@ -181,6 +215,24 @@
     <Compile Include="DAL\ReviewDAL.cs" />
     <Compile Include="DAL\UserAdminDAL.cs" />
     <Compile Include="DAL\UserDAL.cs" />
+    <Compile Include="EduOnlineDB.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EduOnlineDB.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EduOnlineDB.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EduOnlineDB.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EduOnlineDB.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Enrollments.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -279,6 +331,12 @@
     <Compile Include="Instructor\Students.aspx.designer.cs">
       <DependentUpon>Students.aspx</DependentUpon>
     </Compile>
+    <Compile Include="LessonProgress.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Lessons.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
     <Compile Include="MasterPage.master.cs">
       <DependentUpon>MasterPage.master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -364,6 +422,24 @@
       <DependentUpon>TestConnection.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Questions.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QuizAttempts.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Quizzes.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Reviews.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Roles.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sections.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
     <Compile Include="Student\AssignmentSubmit.aspx.cs">
       <DependentUpon>AssignmentSubmit.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -423,11 +499,24 @@
     <Compile Include="Student\TakeQuiz.aspx.designer.cs">
       <DependentUpon>TakeQuiz.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Submissions.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Users.cs">
+      <DependentUpon>EduOnlineDB.tt</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="AdminMaster.master" />
     <Content Include="InstructorMaster.master" />
     <Content Include="MasterPage.master" />
+    <EntityDeploy Include="EduOnlineDB.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>EduOnlineDB.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="EduOnlineDB.edmx.diagram">
+      <DependentUpon>EduOnlineDB.edmx</DependentUpon>
+    </Content>
     <None Include="packages.config" />
     <Content Include="Student\ProgressHandler.ashx" />
     <Content Include="Pages\SubmissionFile.ashx" />
@@ -444,6 +533,9 @@
     <Folder Include="Uploads\Assignments\" />
     <Folder Include="Uploads\Avatars\" />
     <Folder Include="Uploads\Thumbnails\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -482,5 +574,8 @@
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.2\build\EntityFramework.targets'))" />
   </Target>
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" />
 </Project>

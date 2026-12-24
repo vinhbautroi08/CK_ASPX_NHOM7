@@ -25,6 +25,7 @@ namespace EduOnline.Instructor
             switch (Request.QueryString["msg"])
             {
                 case "saved": ShowMessage("Đã lưu khóa học (bản nháp).", true); break;
+                case "thumbsaved": ShowMessage("Đã cập nhật ảnh khóa học.", true); break;
                 case "submitted": ShowMessage("Đã gửi khóa học cho Admin duyệt.", true); break;
                 case "submitfail":
                     ShowMessage("Đã lưu khóa học nhưng chưa gửi duyệt được: khóa học cần có ít nhất 1 chương và 1 bài giảng. " +

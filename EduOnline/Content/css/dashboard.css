@@ -881,6 +881,11 @@ body.dash-sidebar-open .dash-backdrop {
 
 .dash-main .btn-primary,
 .dash-topbar .btn-primary {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF;
+  --bs-btn-color: #FFFFFF;
+  --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-active-color: #FFFFFF;
   --bs-btn-bg: var(--dash-primary);
   --bs-btn-border-color: var(--dash-primary);
   --bs-btn-hover-bg: var(--dash-primary-hover);
@@ -888,6 +893,20 @@ body.dash-sidebar-open .dash-backdrop {
   --bs-btn-active-bg: #3730A3;
   --bs-btn-active-border-color: #3730A3;
   box-shadow: 0 2px 6px rgba(79, 70, 229, 0.22);
+}
+
+.dash-main .dash-page-actions a.btn-primary,
+.dash-main .dash-page-actions a.btn-primary:hover,
+.dash-main .dash-page-actions a.btn-primary:focus,
+.dash-main .dash-page-actions a.btn-primary:active {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF;
+}
+
+.dash-main .dash-page-actions a.btn-primary i,
+.dash-main .dash-page-actions a.btn-primary span {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor;
 }
 
 .dash-main .btn-outline-primary {

@@ -69,6 +69,8 @@
                                         <asp:HyperLink runat="server" CssClass="btn btn-sm btn-outline-primary" Text="Sửa"
                                             Visible='<%# Eval("Status").ToString() == "Draft" || Eval("Status").ToString() == "Rejected" %>'
                                             NavigateUrl='<%# "~/Instructor/CourseCreate.aspx?id=" + Eval("CourseID") %>' />
+                                        <asp:HyperLink runat="server" CssClass="btn btn-sm btn-outline-primary" Text="Đổi ảnh"
+                                            NavigateUrl='<%# "~/Instructor/CourseCreate.aspx?id=" + Eval("CourseID") + "&image=1" %>' />
                                         <asp:LinkButton runat="server" CommandName="submit" CommandArgument='<%# Eval("CourseID") %>'
                                             Visible='<%# Eval("Status").ToString() == "Draft" || Eval("Status").ToString() == "Rejected" %>'
                                             OnClientClick="return confirm('Gửi khóa học này cho Admin duyệt?');"

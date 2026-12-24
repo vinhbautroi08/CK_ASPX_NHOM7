@@ -23,7 +23,7 @@
 
     <div class="row g-4">
         <!-- Cột chính: Thông tin khóa học -->
-        <div class="col-lg-8">
+        <asp:Panel ID="pnlCourseDetails" runat="server" CssClass="col-lg-8">
             <div class="dash-card">
                 <div class="dash-card-header">
                     <h2 class="dash-card-title"><i class="bi bi-pencil-square"></i><span>Thông tin cơ bản</span></h2>
@@ -56,7 +56,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </asp:Panel>
 
         <!-- Cột phụ: Ảnh đại diện & Xuất bản -->
         <div class="col-lg-4">
@@ -85,6 +85,7 @@
                     <div class="d-grid gap-2">
                         <asp:Button ID="btnSaveDraft" runat="server" Text="Lưu bản nháp" CssClass="btn btn-primary" OnClick="btnSaveDraft_Click" />
                         <asp:Button ID="btnSubmit" runat="server" Text="Lưu và gửi duyệt" CssClass="btn btn-success" OnClick="btnSubmit_Click" />
+                        <asp:Button ID="btnSaveThumbnail" runat="server" Text="Lưu ảnh mới" CssClass="btn btn-primary" Visible="false" CausesValidation="false" OnClick="btnSaveThumbnail_Click" />
                     </div>
                 </div>
             </div>

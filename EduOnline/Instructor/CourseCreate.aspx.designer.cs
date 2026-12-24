@@ -45,6 +45,9 @@ namespace EduOnline.Instructor {
         /// txtDescription control.
         /// </summary>
         protected global::System.Web.UI.WebControls.TextBox txtDescription;
+
+        /// <summary>pnlCourseDetails control.</summary>
+        protected global::System.Web.UI.WebControls.Panel pnlCourseDetails;
         
         /// <summary>
         /// imgThumb control.
@@ -65,5 +68,8 @@ namespace EduOnline.Instructor {
         /// btnSubmit control.
         /// </summary>
         protected global::System.Web.UI.WebControls.Button btnSubmit;
+
+        /// <summary>btnSaveThumbnail control.</summary>
+        protected global::System.Web.UI.WebControls.Button btnSaveThumbnail;
     }
 }

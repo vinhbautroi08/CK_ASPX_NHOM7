@@ -23,6 +23,8 @@ namespace EduOnline.Instructor
             }
         }
 
+        private bool ImageOnly { get { return Request.QueryString["image"] == "1"; } }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (IsPostBack) return;
@@ -31,7 +33,8 @@ namespace EduOnline.Instructor
             if (EditingId > 0)
             {
                 string error;
-                editing = _bll.GetForEdit(EditingId, out error);
+                editing = ImageOnly ? _bll.GetForView(EditingId) : _bll.GetForEdit(EditingId, out error);
+                if (ImageOnly && editing != null && editing.InstructorID != AuthHelper.CurrentUserId) editing = null;
                 if (editing == null)
                 {
                     // Không phải khóa học của mình, hoặc đang chờ duyệt/đã xuất bản
@@ -44,7 +47,14 @@ namespace EduOnline.Instructor
 
             if (editing != null)
             {
-                lblTitle.Text = "Chỉnh sửa khóa học";
+                lblTitle.Text = ImageOnly ? "Đổi ảnh khóa học" : "Chỉnh sửa khóa học";
+                if (ImageOnly)
+                {
+                    pnlCourseDetails.Visible = false;
+                    btnSaveDraft.Visible = false;
+                    btnSubmit.Visible = false;
+                    btnSaveThumbnail.Visible = true;
+                }
                 txtName.Text = editing.CourseName;
                 txtDescription.Text = editing.Description;
                 ddlCategory.SelectedValue = editing.CategoryID.ToString();
@@ -78,6 +88,22 @@ namespace EduOnline.Instructor
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             Save(true);
+        }
+
+        protected void btnSaveThumbnail_Click(object sender, EventArgs e)
+        {
+            if (!fuThumbnail.HasFile)
+            {
+                ShowError("Vui lòng chọn ảnh mới.");
+                return;
+            }
+            string error;
+            if (!_bll.UpdateThumbnail(EditingId, fuThumbnail.PostedFile, out error))
+            {
+                ShowError(error);
+                return;
+            }
+            Response.Redirect("~/Instructor/MyCourses.aspx?msg=thumbsaved");
         }
 
         private void Save(bool submitAfterSave)

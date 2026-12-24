@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="80aff760e846452bbd9a1bf87f9b04c0" Name="Diagram1" ZoomLevel="29">
+        <EntityTypeShape EntityType="EduOnlineDBModel.Answers" Width="1.5" PointX="18.75" PointY="16.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Assignments" Width="1.5" PointX="16.625" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.AttemptDetails" Width="1.5" PointX="23.25" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Categories" Width="1.5" PointX="12.875" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Courses" Width="1.5" PointX="14.875" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Enrollments" Width="1.5" PointX="13.125" PointY="17.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.LessonProgress" Width="1.5" PointX="9.5" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Lessons" Width="1.5" PointX="9.25" PointY="20" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Questions" Width="1.5" PointX="20" PointY="19" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.QuizAttempts" Width="1.5" PointX="6.625" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Quizzes" Width="1.5" PointX="16.125" PointY="18.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Reviews" Width="1.5" PointX="9.75" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Roles" Width="1.5" PointX="9.5" PointY="13.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Sections" Width="1.5" PointX="16.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Submissions" Width="1.5" PointX="9.5" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="EduOnlineDBModel.Users" Width="1.5" PointX="12" PointY="11.375" IsExpanded="true" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Answers_Questions" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Details_Answers" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Assignments_Courses" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Submissions_Assignments" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Details_Attempts" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Details_Questions" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Courses_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Courses_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Enrollments_Courses" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Quizzes_Courses" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Reviews_Courses" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Sections_Courses" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Enrollments_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Progress_Lessons" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Progress_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Lessons_Sections" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Questions_Quizzes" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Attempts_Quizzes" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Attempts_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Reviews_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Submissions_Graders" ManuallyRouted="false" />
+        <AssociationConnector Association="EduOnlineDBModel.FK_Submissions_Students" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

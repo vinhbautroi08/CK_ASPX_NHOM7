@@ -247,6 +247,44 @@ namespace EduOnline.BLL
             }
         }
 
+        public bool UpdateThumbnail(int courseId, HttpPostedFile thumbnail, out string error)
+        {
+            error = null;
+            if (!IsInstructor) { error = NoPermission; return false; }
+            Course old = _dal.GetById(courseId);
+            if (old == null || old.InstructorID != AuthHelper.CurrentUserId)
+            {
+                error = "Không tìm thấy khóa học của bạn.";
+                return false;
+            }
+            if (!HasFile(thumbnail))
+            {
+                error = "Vui lòng chọn ảnh mới.";
+                return false;
+            }
+
+            string savedThumb = FileHelper.SaveThumbnail(thumbnail, out error);
+            if (savedThumb == null) return false;
+            try
+            {
+                if (_dal.UpdateThumbnail(courseId, AuthHelper.CurrentUserId, savedThumb) == 0)
+                {
+                    FileHelper.DeleteThumbnail(savedThumb);
+                    error = NotAllowed;
+                    return false;
+                }
+                FileHelper.DeleteThumbnail(old.Thumbnail);
+                return true;
+            }
+            catch (SqlException ex)
+            {
+                FileHelper.DeleteThumbnail(savedThumb);
+                System.Diagnostics.Trace.TraceError(ex.ToString());
+                error = SystemError;
+                return false;
+            }
+        }
+
         /// <summary>
         /// Gửi duyệt: Draft/Rejected -> Pending (chỉ chủ khóa học).
         /// Khóa học phải có ít nhất 1 chương và 1 bài giảng.
